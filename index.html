@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecisionDesk — Clarity for complex choices</title>
+    <meta name="description" content="DecisionDesk maps where a choice is blocked, what can wait, and when delay is becoming part of the problem.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;480;580&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #101614;
+            --panel: #18211c;
+            --panel-2: #1f2a24;
+            --line: rgba(232, 224, 206, 0.14);
+            --paper: #efe8da;
+            --muted: #b7c2b8;
+            --gold: #d4b483;
+            --sage: #8eae98;
+            --clay: #c98470;
+            --fog: #d7ddd6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(ellipse 80% 50% at 80% -10%, rgba(212, 180, 131, 0.14), transparent 50%),
+                radial-gradient(ellipse 50% 40% at 0% 100%, rgba(142, 174, 152, 0.1), transparent 45%),
+                var(--ink);
+            color: var(--paper);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a { color: inherit; }
+
+        .desk {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 28px 28px 72px;
+        }
+
+        header.bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 28px;
+        }
+
+        .mark {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .mark svg { display: block; }
+
+        .mark span {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 640;
+            letter-spacing: -0.02em;
+            font-size: 1.15rem;
+        }
+
+        .bar nav {
+            display: flex;
+            gap: 22px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .bar nav a { text-decoration: none; }
+        .bar nav a:hover { color: var(--paper); }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+            padding: 18px 0 56px;
+        }
+
+        .kicker {
+            color: var(--gold);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 0.74rem;
+            font-weight: 580;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: clamp(2.6rem, 5vw, 4.4rem);
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+        }
+
+        h1 em {
+            font-style: italic;
+            font-weight: 520;
+            color: var(--gold);
+        }
+
+        .lede {
+            color: var(--muted);
+            font-size: 1.08rem;
+            max-width: 38rem;
+            margin-bottom: 26px;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--fog);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            background: var(--paper);
+            color: var(--ink);
+            padding: 14px 18px 14px 16px;
+            border-radius: 14px;
+            font-weight: 580;
+            transition: transform 0.18s ease;
+        }
+
+        .store:hover { transform: translateY(-2px); }
+
+        .store small {
+            display: block;
+            font-weight: 380;
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .store strong {
+            display: block;
+            font-size: 1.02rem;
+            letter-spacing: -0.01em;
+        }
+
+        .map {
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 22px 20px 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        }
+
+        .map h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .map .hint {
+            color: var(--muted);
+            font-size: 0.86rem;
+            margin-bottom: 16px;
+        }
+
+        .lane {
+            display: grid;
+            grid-template-columns: 10px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 9px 0;
+            border-top: 1px solid var(--line);
+            font-size: 0.92rem;
+        }
+
+        .lane i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .lane b { font-weight: 480; }
+        .lane span { color: var(--muted); font-size: 0.78rem; }
+
+        .lane.now i { background: var(--gold); }
+        .lane.wait i { background: var(--sage); }
+        .lane.block i { background: var(--clay); }
+        .lane.early i { background: #7f8c86; }
+        .lane.cost i { background: #e0a090; }
+
+        section { padding: 18px 0 10px; }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: 1.85rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title p { color: var(--muted); font-size: 0.95rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: rgba(24, 33, 28, 0.85);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 18px 18px;
+            min-height: 168px;
+        }
+
+        .card .num {
+            font-family: 'Fraunces', Georgia, serif;
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 580;
+            margin-bottom: 8px;
+        }
+
+        .card p { color: var(--muted); font-size: 0.94rem; }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 36px;
+        }
+
+        .panel {
+            border-radius: 18px;
+            padding: 24px 22px;
+            border: 1px solid var(--line);
+        }
+
+        .panel.sage { background: rgba(142, 174, 152, 0.1); }
+        .panel.clay { background: rgba(201, 132, 112, 0.1); }
+
+        .panel h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+        }
+
+        .panel > p { color: var(--muted); margin-bottom: 14px; }
+
+        .panel ul { list-style: none; }
+
+        .panel li {
+            padding: 7px 0;
+            border-top: 1px solid var(--line);
+            font-size: 0.95rem;
+        }
+
+        .panel li strong { font-weight: 580; }
+
+        .types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .types span {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            color: var(--fog);
+        }
+
+        .close {
+            margin-top: 42px;
+            border-radius: 22px;
+            padding: 32px 28px;
+            background:
+                linear-gradient(120deg, rgba(212, 180, 131, 0.16), transparent 42%),
+                var(--panel);
+            border: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .close h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .close p { color: var(--muted); max-width: 36rem; }
+
+        footer {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        footer a { color: var(--gold); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 860px) {
+            .hero, .grid, .split, .close { grid-template-columns: 1fr; display: grid; }
+            .close { display: grid; }
+            .desk { padding: 20px 16px 48px; }
+            .section-title { display: block; }
+            header.bar { align-items: flex-start; flex-wrap: wrap; row-gap: 12px; }
+            .bar nav { width: 100%; flex-wrap: wrap; gap: 12px 16px; }
+            h1 { font-size: 2.45rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="desk">
+        <header class="bar">
+            <a class="mark" href="index.html" aria-label="DecisionDesk home">
+                <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                    <rect width="34" height="34" rx="9" fill="#efe8da"/>
+                    <path d="M17 7v9" stroke="#101614" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M17 16 L8 26" stroke="#c98470" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M17 16 L26 26" stroke="#6f917c" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="17" cy="16" r="2.2" fill="#d4b483"/>
+                </svg>
+                <span>DecisionDesk</span>
+            </a>
+            <nav>
+                <a href="#pressure">Pressure map</a>
+                <a href="#practice">How it works</a>
+                <a href="privacy.html">Privacy</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="kicker">Finance · Decision support · Free</p>
+                <h1>Clarity for <em>complex</em> choices.</h1>
+                <p class="lede">DecisionDesk goes past a pros-and-cons list. It shows where a choice is stuck, what can wait, and when delay itself is becoming part of the problem.</p>
+                <div class="pills">
+                    <span class="pill">Free</span>
+                    <span class="pill">iPhone &amp; iPad</span>
+                    <span class="pill">English</span>
+                    <span class="pill">Ages 4+</span>
+                </div>
+                <a class="store" href="https://apps.apple.com/us/app/decisiondesk/id6761993050?uo=4" target="_blank" rel="noopener noreferrer">
+                    <svg width="22" height="26" viewBox="0 0 18 22" aria-hidden="true">
+                        <path fill="#101614" d="M14.7 11.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.5-3.8zM12.5 4.8c.6-.8 1.1-1.9.9-3-1 .1-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.3z"/>
+                    </svg>
+                    <span>
+                        <small>Download on the</small>
+                        <strong>App Store</strong>
+                    </span>
+                </a>
+            </div>
+
+            <aside class="map" id="pressure" aria-label="Decision Pressure Map">
+                <h2>Decision Pressure Map</h2>
+                <p class="hint">The core of the app: friction, not just a winning score.</p>
+                <div class="lane now"><i></i><b>Decide Now</b><span>Move</span></div>
+                <div class="lane wait"><i></i><b>Wait for Info</b><span>Hold</span></div>
+                <div class="lane wait"><i></i><b>Reversible Choice</b><span>Low stakes</span></div>
+                <div class="lane block"><i></i><b>Blocked by Other Person</b><span>Waiting</span></div>
+                <div class="lane early"><i></i><b>Too Early to Decide</b><span>Not yet</span></div>
+                <div class="lane cost"><i></i><b>Costly to Delay</b><span>Watch</span></div>
+                <div class="lane block"><i></i><b>Emotionally Heavy</b><span>Careful</span></div>
+                <div class="lane wait"><i></i><b>Low Risk to Wait</b><span>Safe pause</span></div>
+            </aside>
+        </section>
+
+        <section id="practice">
+            <div class="section-title">
+                <h2>Built for messy, real decisions</h2>
+                <p>Calm, strategic, and practical.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div class="num">01</div>
+                    <h3>Create the decision</h3>
+                    <p>Name the choice, describe the situation, list the options, and write down what actually matters.</p>
+                </article>
+                <article class="card">
+                    <div class="num">02</div>
+                    <h3>Compare without the noise</h3>
+                    <p>Review criteria, notes, tradeoffs, confidence, and reversibility in one clean view.</p>
+                </article>
+                <article class="card">
+                    <div class="num">03</div>
+                    <h3>Mark blockers and unknowns</h3>
+                    <p>Record what is missing, what depends on someone else, and what still needs a clearer answer.</p>
+                </article>
+                <article class="card">
+                    <div class="num">04</div>
+                    <h3>Sort by the kind of choice</h3>
+                    <p>Keep personal, career, money, business, relationship, move, and education decisions apart.</p>
+                </article>
+                <article class="card">
+                    <div class="num">05</div>
+                    <h3>Search and come back</h3>
+                    <p>Find what is active, blocked, waiting, or already resolved when you are ready to look again.</p>
+                </article>
+                <article class="card">
+                    <div class="num">06</div>
+                    <h3>See the cost of waiting</h3>
+                    <p>Delay Cost Radar makes indecision visible: safe to pause, flexibility shrinking, or options closing.</p>
+                </article>
+            </div>
+
+            <div class="split">
+                <article class="panel sage">
+                    <h3>When waiting is fine</h3>
+                    <p>Not every open question needs a verdict today. The radar names the quieter cases.</p>
+                    <ul>
+                        <li><strong>Low delay cost</strong> — safe to wait.</li>
+                        <li><strong>Waiting is reasonable</strong> — a pause still serves you.</li>
+                        <li><strong>Blocked by missing information</strong> — the next step is clarity, not a forced pick.</li>
+                    </ul>
+                </article>
+                <article class="panel clay">
+                    <h3>When delay is the problem</h3>
+                    <p>Sometimes the unfinished choice is already shaping the outcome.</p>
+                    <ul>
+                        <li><strong>Medium delay cost</strong> — waiting reduces flexibility.</li>
+                        <li><strong>High delay cost</strong> — delay may close options.</li>
+                        <li><strong>Delay is now part of the problem</strong> — indecision needs attention of its own.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h2>For the decisions that linger</h2>
+                <p>Life, work, money, and moves.</p>
+            </div>
+            <div class="types" aria-label="Decision types">
+                <span>Life choices</span>
+                <span>Career</span>
+                <span>Projects</span>
+                <span>Purchases</span>
+                <span>Moving</span>
+                <span>Business</span>
+                <span>Relationships</span>
+                <span>Education</span>
+            </div>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>Fully usable. No essential paywall.</h2>
+                <p>DecisionDesk is free to use for the work of deciding: mapping pressure, reading delay cost, and returning to what is still open.</p>
+            </div>
+            <a class="store" href="https://apps.apple.com/us/app/decisiondesk/id6761993050?uo=4" target="_blank" rel="noopener noreferrer">
+                <svg width="22" height="26" viewBox="0 0 18 22" aria-hidden="true">
+                    <path fill="#101614" d="M14.7 11.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.5-3.8zM12.5 4.8c.6-.8 1.1-1.9.9-3-1 .1-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.3z"/>
+                </svg>
+                <span>
+                    <small>Download on the</small>
+                    <strong>App Store</strong>
+                </span>
+            </a>
+        </section>
+
+        <footer>
+            <span>© LOOWZ STUDIO · DecisionDesk</span>
+            <a href="privacy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+
+</html>

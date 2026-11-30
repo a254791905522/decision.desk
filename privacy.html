@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — DecisionDesk</title>
+    <meta name="description" content="Privacy policy for DecisionDesk: decision notes stay on your device, and the App Store listing reports that the app does not collect data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;480;580&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #101614;
+            --panel: #18211c;
+            --line: rgba(232, 224, 206, 0.14);
+            --paper: #efe8da;
+            --muted: #b7c2b8;
+            --gold: #d4b483;
+            --sage: #8eae98;
+            --fog: #d7ddd6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(ellipse 70% 40% at 100% 0%, rgba(212, 180, 131, 0.12), transparent 46%),
+                var(--ink);
+            color: var(--paper);
+            min-height: 100vh;
+            line-height: 1.65;
+        }
+
+        a { color: var(--gold); }
+
+        .sheet {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 28px 28px 80px;
+        }
+
+        header.bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .mark {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--paper);
+        }
+
+        .mark span {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 640;
+            letter-spacing: -0.02em;
+            font-size: 1.15rem;
+        }
+
+        .bar a.back {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+
+        .bar a.back:hover { color: var(--paper); }
+
+        .mast {
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 28px;
+            margin-bottom: 8px;
+        }
+
+        .mast p.label {
+            color: var(--gold);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 0.74rem;
+            font-weight: 580;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 14px;
+        }
+
+        .mast .standfirst {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 40rem;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            margin-top: 18px;
+            color: var(--fog);
+            font-size: 0.88rem;
+        }
+
+        .meta span { color: var(--muted); }
+
+        .brief {
+            margin: 28px 0 10px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 14px;
+        }
+
+        .brief article {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+        }
+
+        .brief h2 {
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--sage);
+            font-weight: 580;
+            margin-bottom: 8px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .brief p { color: var(--fog); font-size: 0.95rem; }
+
+        ol.policy {
+            list-style: none;
+            counter-reset: clause;
+        }
+
+        ol.policy > li {
+            counter-increment: clause;
+            display: grid;
+            grid-template-columns: 52px 1fr;
+            gap: 8px;
+            padding: 26px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        ol.policy > li::before {
+            content: counter(clause, decimal-leading-zero);
+            font-family: 'Fraunces', Georgia, serif;
+            color: var(--gold);
+            font-size: 1rem;
+            padding-top: 4px;
+        }
+
+        ol.policy h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 520;
+            font-size: 1.45rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        ol.policy p { color: var(--muted); margin-bottom: 10px; }
+        ol.policy p:last-child { margin-bottom: 0; }
+
+        ol.policy ul {
+            margin: 8px 0 12px;
+            padding: 0;
+            list-style: none;
+        }
+
+        ol.policy ul li {
+            color: var(--fog);
+            padding: 6px 0 6px 16px;
+            position: relative;
+        }
+
+        ol.policy ul li::before {
+            content: "";
+            width: 6px;
+            height: 1px;
+            background: var(--gold);
+            position: absolute;
+            left: 0;
+            top: 0.95em;
+        }
+
+        strong { color: var(--paper); font-weight: 580; }
+
+        footer {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        footer a { text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 700px) {
+            .sheet { padding: 20px 16px 56px; }
+            .brief { grid-template-columns: 1fr; }
+            ol.policy > li { grid-template-columns: 1fr; gap: 4px; }
+            header.bar { align-items: flex-start; flex-wrap: wrap; row-gap: 10px; }
+            h1 { font-size: 2.15rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+        <header class="bar">
+            <a class="mark" href="index.html">
+                <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                    <rect width="34" height="34" rx="9" fill="#efe8da"/>
+                    <path d="M17 7v9" stroke="#101614" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M17 16 L8 26" stroke="#c98470" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M17 16 L26 26" stroke="#6f917c" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="17" cy="16" r="2.2" fill="#d4b483"/>
+                </svg>
+                <span>DecisionDesk</span>
+            </a>
+            <a class="back" href="index.html">Back to overview</a>
+        </header>
+
+        <header class="mast">
+            <p class="label">Privacy policy</p>
+            <h1>Your decisions stay with you.</h1>
+            <p class="standfirst">This policy explains how DecisionDesk treats the choices, notes, and pressure signals you keep in the app. It applies only to DecisionDesk, published by LOOWZ STUDIO.</p>
+            <div class="meta">
+                <p><span>Effective</span> November 30, 2026</p>
+                <p><span>Product</span> DecisionDesk</p>
+                <p><span>Publisher</span> LOOWZ STUDIO</p>
+            </div>
+        </header>
+
+        <div class="brief">
+            <article>
+                <h2>Plain summary</h2>
+                <p>Decision text, options, blockers, and status live on the device so you can reopen a choice later. The App Store privacy label for this app states that the developer does not collect data from it.</p>
+            </article>
+            <article>
+                <h2>What this is not</h2>
+                <p>DecisionDesk is a private working desk for hard choices. It is not an account product, and this policy does not describe any other app.</p>
+            </article>
+        </div>
+
+        <ol class="policy">
+            <li>
+                <div>
+                    <h2>The record you build</h2>
+                    <p>When you use DecisionDesk, you may enter material that only makes sense in context: a decision title, a description of the situation, options, criteria, notes, tradeoffs, confidence, reversibility, blockers, unknowns, a category, and whether the item is active, blocked, waiting, or resolved.</p>
+                    <p>That record can cover sensitive ground — money, work, a move, a relationship, education, or a business call. The app keeps it so the Decision Pressure Map and Delay Cost Radar can be read again, not so a publisher profile can be assembled.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>On the device, not in an account</h2>
+                    <p>DecisionDesk does not ask you to create a DecisionDesk account, sign in, or sync a personal cloud library run by the publisher. Entries you type are stored locally so search and revisit work on that iPhone or iPad.</p>
+                    <p>Uninstalling the app, or deleting a decision inside it, removes that local record from the device according to how iOS handles app storage. Backups you choose through Apple — for example an encrypted device backup — follow Apple’s settings, not a separate DecisionDesk server.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>No collection declared for this app</h2>
+                    <p>On the App Store, the privacy section for DecisionDesk is labeled <strong>Data Not Collected</strong>. The publisher indicates that the app does not collect data from people who use it.</p>
+                    <p>In line with that label, this policy does not describe analytics SDKs, advertising networks, or a publisher database of your choices. If a later version changes that practice, the store listing and this page will be updated before the new behavior is treated as current.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Pressure labels are yours</h2>
+                    <p>Lanes such as Decide Now, Wait for Info, Blocked by Other Person, Too Early to Decide, Costly to Delay, or Low Risk to Wait are ways of reading a decision you already wrote down. Delay-cost notes — low, medium, high, waiting is reasonable, blocked by missing information, delay is part of the problem — are likewise part of that same local record.</p>
+                    <p>They are not scores sent somewhere to rank you, and they are not shared as a profile of how you decide.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>What is not shared by the publisher</h2>
+                    <ul>
+                        <li>Decision content is not sold.</li>
+                        <li>Decision content is not provided to advertisers.</li>
+                        <li>The publisher does not operate a support inbox that receives copies of your decisions through this website.</li>
+                    </ul>
+                    <p>Downloading or updating DecisionDesk happens through Apple. Apple processes App Store account, payment, and device information under Apple’s own terms and privacy policy. LOOWZ STUDIO does not control those systems.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>How long it remains</h2>
+                    <p>A decision remains on the device until you delete it in the app, erase the app’s data, or remove DecisionDesk. There is no publisher retention schedule for decision text, because that text is not collected into a publisher store.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Children and families</h2>
+                    <p>The App Store age rating is 4+. DecisionDesk is written for real-life choices — career, purchases, moving, business — and is not designed as a children’s service. The publisher does not knowingly collect personal information from children.</p>
+                    <p>A parent or guardian can use Screen Time and Family Sharing to decide whether the app is installed.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Your control</h2>
+                    <ul>
+                        <li>Read what you saved by opening the decision in the app.</li>
+                        <li>Edit or delete a single decision without affecting the rest of the desk.</li>
+                        <li>Remove the whole local library by deleting the app from the device.</li>
+                        <li>Use iOS controls if you do not want the device included in backups.</li>
+                    </ul>
+                    <p>Because the publisher does not hold a copy of your decisions, access and erasure requests are handled on the device rather than by retrieving a remote file.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>If this policy changes</h2>
+                    <p>LOOWZ STUDIO may revise this page when the product or the App Store privacy label changes. The effective date above is the date of the current text. Continued use of DecisionDesk after an update means the revised page applies to the app as then offered.</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Contact</h2>
+                    <p>Privacy questions about DecisionDesk can be sent through the product’s App Store listing, which identifies the publisher. Please do not include the text of private decisions in a store review.</p>
+                    <p><a href="https://apps.apple.com/us/app/decisiondesk/id6761993050?uo=4">DecisionDesk on the App Store</a></p>
+                </div>
+            </li>
+        </ol>
+
+        <footer>
+            <span>© LOOWZ STUDIO · DecisionDesk</span>
+            <a href="index.html">Overview</a>
+        </footer>
+    </div>
+</body>
+
+</html>
